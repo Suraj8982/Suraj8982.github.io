@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bags, departures, flights, pages, skillFilters } from '../src/content';
-import { dubaiDate, earliestDay, hasLanded } from '../src/lib/arrival';
+import { daysToLanding, dubaiDate, earliestDay, hasLanded } from '../src/lib/arrival';
+import { boardName, plainName } from '../src/lib/guest';
 import { compose, type Request } from '../src/lib/mail';
 
 describe('arrival date', () => {
@@ -14,6 +15,22 @@ describe('arrival date', () => {
     expect(earliestDay(true, now)).toBe('2027-01-15');
     expect(earliestDay(false, now)).toBe('2026-12-23');
     expect(earliestDay(true, new Date('2027-02-01T08:00:00Z'))).toBe('2027-02-02');
+  });
+});
+
+describe('company on the board', () => {
+  it('keeps only what the board can show, in one row', () => {
+    expect(boardName('  Emirates   NBD ')).toBe('EMIRATES NBD');
+    expect(boardName('Nestlé & Co.')).toBe('NESTLE & CO.');
+    expect(boardName('<img src=x onerror=1>')).toBe('IMG SRCX ONERROR1');
+    expect(boardName('شركة')).toBe('');
+    expect(boardName('A Very Long Company Name LLC')).toHaveLength(19);
+    expect(plainName('x'.repeat(99))).toHaveLength(40);
+  });
+  it('counts whole days to landing in Dubai time', () => {
+    expect(daysToLanding(new Date('2026-12-22T08:00:00Z'))).toBe(24);
+    expect(daysToLanding(new Date('2027-01-13T21:00:00Z'))).toBe(1);
+    expect(daysToLanding(new Date('2027-02-01T08:00:00Z'))).toBe(0);
   });
 });
 

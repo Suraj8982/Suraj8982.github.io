@@ -7,6 +7,9 @@ export function dubaiDate(now = new Date()): string {
 
 export const hasLanded = (now = new Date()) => dubaiDate(now) >= me.arrival;
 
+/** Whole days until arrival in Dubai, or 0 once landed. */
+export const daysToLanding = (now = new Date()) => Math.max(0, Math.round((Date.parse(me.arrival) - Date.parse(dubaiDate(now))) / 86_400_000));
+
 /** The first day worth offering: tomorrow, but not before arrival when meeting in person. */
 export function earliestDay(inPerson: boolean, now = new Date()): string {
   const tomorrow = dubaiDate(new Date(now.getTime() + 86_400_000));

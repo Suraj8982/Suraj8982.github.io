@@ -62,10 +62,10 @@ export const departures: Departure[] = [
 
 /** The route drawn above the board, oldest first. `stop` in departures points into this list. */
 export const careerPath = [
-  { year: '2018', name: 'University', role: 'B.Tech in IT' },
-  { year: '2022', name: 'Impetus', role: 'Software Engineer' },
-  { year: '2025', name: 'Bounteous', role: 'Senior Software Engineer' },
-  { year: '2027', name: 'Dubai', role: 'Your team?' },
+  { year: '2018', name: 'University', role: 'B.Tech in IT', to: '/passport', more: 'See my degree', about: 'Where it started: a B.Tech in Information Technology at RGPV University, Indore.' },
+  { year: '2022', name: 'Impetus', role: 'Software Engineer', to: '/flights', more: 'See this job', about: 'I led the effort that found and fixed memory leaks and made the application 40% faster. Promoted early, and Star of the Month seven times.' },
+  { year: '2025', name: 'Bounteous', role: 'Senior Software Engineer', to: '/flights', more: 'See this job', about: 'AI summaries were marking angry emails as happy. I fixed the code and the prompt, and sentiment analysis got 90% better.' },
+  { year: '2027', name: 'Dubai', role: 'Your team?', to: '/check-in', more: 'Book an interview', about: 'I land on 15 January 2027, ready to meet in person, and can join within 15 days.' },
 ];
 
 export const skillFilters: { id: Skill; label: string; note: string }[] = [
@@ -107,6 +107,13 @@ export const flights = [
         points: ['Connected Spring Boot services with RabbitMQ messaging.', 'Redesigned database joins around batch processing for large data volumes.', 'Implemented complex analytical formulas for accurate, fast results.'] },
     ],
   },
+];
+
+/** Made-up emails for the demo on the Flights page. `before` is the mood the faulty version would give. */
+export const moods = [
+  { text: 'The report is wrong again. This is the third time.', before: 'Positive', after: 'Negative' },
+  { text: 'Thanks, the new dashboard is exactly what we needed.', before: 'Positive', after: 'Positive' },
+  { text: 'Great, another outage in our busiest hour.', before: 'Positive', after: 'Negative' },
 ];
 
 export const bags = [
