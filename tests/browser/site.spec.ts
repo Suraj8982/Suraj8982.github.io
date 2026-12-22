@@ -43,12 +43,14 @@ test('a skill flips the board to where it was used', async ({ page }) => {
   await page.goto('/');
   const stops = page.locator('.board li a');
   await expect(stops).toHaveCount(7);
-  const height = (await page.locator('.board').boundingBox())!.height;
+  // The buttons must not jump when the board changes.
+  const buttons = () => page.locator('.filter div').evaluate((e) => Math.round(e.getBoundingClientRect().top + scrollY));
+  const before = await buttons();
   await page.getByRole('button', { name: 'AWS' }).click();
   await expect(stops).toHaveCount(2);
   await expect(stops.first()).toContainText('leaseledger');
   await expect(stops.first().locator('.dest')).toHaveText(/^LEASELEDGER\s*$/, { timeout: 4000 });
-  expect((await page.locator('.board').boundingBox())!.height).toBeCloseTo(height, 0);
+  expect(await buttons()).toBe(before);
   await page.getByRole('button', { name: 'Career path' }).click();
   await expect(stops).toHaveCount(7);
 });
@@ -195,3 +197,33 @@ test('Control Tower: lock on gives one booking, lock off gives several', async (
   await expect(page.getByText(/\d people hold the same seat/)).toBeVisible({ timeout: 15_000 });
   await page.screenshot({ path: `test-results/shots/${info.project.name}-unlocked.png`, fullPage: true });
 });
+
+// Small and large phones, a phone on its side, a folding phone, tablets, laptops and a big monitor.
+const screens = [[320, 568], [344, 882], [360, 800], [375, 667], [412, 915], [430, 932], [599, 900], [600, 960], [768, 1024], [844, 390], [899, 700], [1024, 768], [1160, 800], [1920, 1080]];
+for (const [width, height] of screens) {
+  test(`every page fits a ${width} by ${height} screen`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'the size is set here, so one run is enough');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height });
+    for (const p of pages) {
+      await page.goto(p.path);
+      await page.evaluate(() => document.fonts.ready);
+      const problems = await page.evaluate(() => {
+        const found: string[] = [];
+        const name = (e: Element) => `${e.tagName}.${e.className} "${e.textContent!.trim().slice(0, 30)}"`;
+        if (document.documentElement.scrollWidth > innerWidth) found.push('the page scrolls sideways');
+        for (const e of document.querySelectorAll<HTMLElement>('#root *:not(.sr, .skip, .who, svg *)')) {
+          const box = e.getBoundingClientRect();
+          if (!box.width || !box.height || e.closest('.sr, .who, .skip')) continue;
+          if (box.left < -1 || box.right > innerWidth + 1) found.push(`${name(e)} leaves the screen`);
+          const style = getComputedStyle(e);
+          if (e.scrollWidth > e.clientWidth + 1 && style.display !== 'inline' && !e.matches('.track, .track *, .belt, .stamp')) found.push(`${name(e)} is wider than its box`);
+          if (e.matches('button, .btn, nav a, .sign, .board a, input:not([type=radio])') && box.height < 40) found.push(`${name(e)} is too small to tap`);
+          if (e.matches('input, textarea') && parseFloat(style.fontSize) < 16) found.push(`${name(e)} makes iPhones zoom in`);
+        }
+        return found;
+      });
+      expect(problems, p.label).toEqual([]);
+    }
+  });
+}

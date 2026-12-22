@@ -11,8 +11,8 @@ export default function LeaseLedger() {
         <div>
           <Title sub="Rent management built for the UAE, where a year of rent is often paid in post-dated cheques. Managers track leases and payments. Tenants pay online and report repairs.">LeaseLedger</Title>
           <div className="actions">
-            <a className="btn yellow" href={leaseLedger.live} target="_blank" rel="noreferrer">Open the live app</a>
-            <a className="btn" href={leaseLedger.code} target="_blank" rel="noreferrer">View the code</a>
+            <a className="btn" href={leaseLedger.live} target="_blank" rel="noreferrer">Open the live app</a>
+            <a className="btn quiet" href={leaseLedger.code} target="_blank" rel="noreferrer">View the code</a>
           </div>
           <p className="muted">The free server sleeps when idle, so allow a few minutes. Card payments run in test mode.</p>
         </div>

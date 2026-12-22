@@ -93,19 +93,19 @@ export const flights = [
 ];
 
 export const bags = [
-  { name: 'Backend', color: '#ffc91f', ink: '#15171a', items: ['Java 8 and 17', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'REST APIs', 'Microservices'],
+  { name: 'Backend', color: '#d3ab78', ink: '#1c2836', items: ['Java 8 and 17', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'REST APIs', 'Microservices'],
     proof: [['Bounteous', 'Core services for lead routing and real-time messaging.'], ['Impetus', 'Led the team effort that made the application 40% faster.'], ['LeaseLedger', 'Eight simultaneous requests for one unit, and only one succeeds.']] },
-  { name: 'Messaging', color: '#c9421b', ink: '#fff', items: ['RabbitMQ', 'Amazon SQS', 'Transactional outbox', 'Dead-letter queue'],
+  { name: 'Messaging', color: '#a5543d', ink: '#fff', items: ['RabbitMQ', 'Amazon SQS', 'Transactional outbox', 'Dead-letter queue'],
     proof: [['Impetus', 'RabbitMQ producers and consumers between services.'], ['LeaseLedger', 'Emails survive a queue or mail outage and are not sent twice.']] },
-  { name: 'Cloud', color: '#1f5fbf', ink: '#fff', items: ['AWS S3, SQS, RDS', 'CloudFront', 'Docker', 'GitHub Actions', 'CircleCI'],
+  { name: 'Cloud', color: '#3f6a9a', ink: '#fff', items: ['AWS S3, SQS, RDS', 'CloudFront', 'Docker', 'GitHub Actions', 'CircleCI'],
     proof: [['LeaseLedger', 'Tests run on every push, then it deploys with no AWS keys stored in GitHub.'], ['Bounteous', 'Automated deployment checks in CircleCI.']] },
-  { name: 'Data', color: '#1b7f5c', ink: '#fff', items: ['PostgreSQL', 'SQL', 'Apache Airflow', 'Batch processing'],
+  { name: 'Data', color: '#3a7762', ink: '#fff', items: ['PostgreSQL', 'SQL', 'Apache Airflow', 'Batch processing'],
     proof: [['Bounteous', 'Worked with PostgreSQL. Daily Airflow pipelines replaced manual data loading.'], ['Impetus', 'Worked with PostgreSQL. Joins redesigned around batches for large data volumes.'], ['LeaseLedger', 'PostgreSQL row locks protect every lease.']] },
-  { name: 'AI', color: '#5b3f9e', ink: '#fff', items: ['Prompt design', 'Output guardrails', 'Sentiment analysis', 'Claude Code'],
+  { name: 'AI', color: '#6b5b98', ink: '#fff', items: ['Prompt design', 'Output guardrails', 'Sentiment analysis', 'Claude Code'],
     proof: [['Bounteous', 'Email summaries, with checks that cut ungrounded answers.'], ['Certification', 'Claude Certified Architect, Foundations.']] },
-  { name: 'Monitoring', color: '#4a505a', ink: '#fff', items: ['Datadog', 'Splunk Cloud', 'Kibana', 'JProfiler'],
+  { name: 'Monitoring', color: '#5a6673', ink: '#fff', items: ['Datadog', 'Splunk Cloud', 'Kibana', 'JProfiler'],
     proof: [['Bounteous', 'Central logs and tracing, so teams find causes faster.'], ['Impetus', 'JProfiler used to track down memory leaks.']] },
-  { name: 'Frontend', color: '#b8325f', ink: '#fff', items: ['React', 'TypeScript', 'JavaScript', 'HTML and CSS'],
+  { name: 'Frontend', color: '#96506c', ink: '#fff', items: ['React', 'TypeScript', 'JavaScript', 'HTML and CSS'],
     proof: [['LeaseLedger', 'A manager dashboard and a tenant portal.'], ['This site', 'React and TypeScript, with every page readable before scripts load.']] },
 ];
 

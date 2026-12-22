@@ -53,7 +53,7 @@ export default function CheckIn() {
               <div className="field"><label htmlFor="role">Role (optional)</label><input id="role" name="role" maxLength={100} /></div>
             </div>
             <div className="field"><label htmlFor="note">Anything I should know? (optional)</label><textarea id="note" name="note" rows={3} maxLength={600} /></div>
-            <button type="submit" className="btn yellow big">Prepare email</button>
+            <button type="submit" className="btn">Prepare email</button>
             <p className="muted">This opens your email app with everything filled in. Nothing is sent until you press send there.</p>
           </form>
           {draft && (
@@ -63,7 +63,7 @@ export default function CheckIn() {
               <div className="actions">
                 <a className="btn" href={draft.gmail} target="_blank" rel="noreferrer">Open in Gmail</a>
                 <a className="btn" href={draft.outlook} target="_blank" rel="noreferrer">Open in Outlook</a>
-                <button type="button" className="btn white" onClick={copy}>Copy the text</button>
+                <button type="button" className="btn quiet" onClick={copy}>Copy the text</button>
               </div>
               <pre>{draft.body}</pre>
               <p role="status">{copied}</p>

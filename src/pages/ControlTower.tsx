@@ -40,7 +40,7 @@ export default function ControlTower() {
     <main className="page">
       <div className="hero">
         <Title sub="Eight passengers try to book the last seat at the same moment. Only one should get it.">Control Tower</Title>
-        <button type="button" className="btn yellow big" disabled={running} onClick={go}>{running ? 'Racing' : winners ? 'Race again' : 'Race for seat 1A'}</button>
+        <button type="button" className="btn" disabled={running} onClick={go}>{running ? 'Racing' : winners ? 'Race again' : 'Race for seat 1A'}</button>
       </div>
       <fieldset className="switch" disabled={running}>
         <legend>Protect the seat with a lock?</legend>
@@ -50,7 +50,7 @@ export default function ControlTower() {
       </fieldset>
       {problem && <p className="notice" role="alert">{problem}</p>}
       <div className="race">
-        <ol>{stages.map((s, i) => <li key={i} className={s}><span>Passenger {i + 1}</span><i aria-hidden="true"><i /></i><b>{words[s]}</b></li>)}</ol>
+        <ol>{stages.map((s, i) => <li key={i} className={s}><span><span className="who">Passenger </span>{i + 1}</span><i aria-hidden="true"><i /></i><b>{words[s]}</b></li>)}</ol>
         <section className={`seat ${state}`}>
           <div aria-hidden="true"><b>1A</b><i /></div>
           <p aria-live="polite">{message}</p>

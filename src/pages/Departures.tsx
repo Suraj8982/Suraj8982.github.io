@@ -14,7 +14,7 @@ function Cells({ text, size, row, offset, tick, kind }: { text: string; size: nu
       {Array.from({ length: size }, (_, i) => {
         const letter = text[i] ?? ' ';
         const flipping = tick < 4 + row * 2 + (offset + i) * 0.3;
-        return <span key={i}>{flipping && (letter !== ' ' || tick < 3) ? LETTERS[(i * 7 + row * 11 + tick * 13) % 36] : letter}</span>;
+        return <span key={i} className={i < text.length ? undefined : 'pad'}>{flipping && (letter !== ' ' || tick < 3) ? LETTERS[(i * 7 + row * 11 + tick * 13) % 36] : letter}</span>;
       })}
     </span>
   );
@@ -103,8 +103,8 @@ export default function Departures() {
           <p>Senior software engineer. Java, Spring Boot, microservices and AWS.</p>
         </div>
         <div className="actions">
-          <a className="btn yellow" href={me.cv} download>Download CV</a>
-          <Link className="btn white" to="/check-in">Book an interview</Link>
+          <a className="btn" href={me.cv} download>Download CV</a>
+          <Link className="btn quiet" to="/check-in">Book an interview</Link>
         </div>
       </div>
       <dl className="facts">
@@ -119,7 +119,7 @@ export default function Departures() {
         <p>{skill ? (departures.some((d) => d.stop && d.skills.includes(skill)) ? 'Highlighted stops are jobs where I used it.' : 'I used it in LeaseLedger, my own project.') : landed ? 'From university to two software companies, and now in Dubai.' : 'From university to two software companies. Next stop, Dubai.'}</p>
       </div>
       <Link className="sign" to="/baggage">
-        <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path fill="none" stroke="currentColor" strokeWidth="4" d="M15 13V6h14v7" /><rect x="4" y="13" width="36" height="25" rx="4" fill="currentColor" /><path stroke="#ffc91f" strokeWidth="3" d="M13 13v25M31 13v25" /></svg>
+        <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path fill="none" stroke="currentColor" strokeWidth="4" d="M15 13V6h14v7" /><rect x="4" y="13" width="36" height="25" rx="4" fill="currentColor" /><path stroke="#212d3b" strokeWidth="3" d="M13 13v25M31 13v25" /></svg>
         <span><b>Baggage claim: the skills I have worked on</b><span>{bags.map((b) => b.name).join(', ')}</span></span>
         <svg aria-hidden="true" className="go" width="34" height="24" viewBox="0 0 34 24"><path d="M0 12h30M20 2l10 10-10 10" fill="none" stroke="currentColor" strokeWidth="4" /></svg>
       </Link>

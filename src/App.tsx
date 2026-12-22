@@ -16,8 +16,8 @@ function Header() {
   useEffect(() => setOpen(false), [pathname]);
   return (
     <header className="top">
-      <Link className="brand" to="/"><span><Plane turn={-40} /></span>{me.name}</Link>
-      <button type="button" className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+      <Link className="brand" to="/"><Plane turn={-40} />{me.name}</Link>
+      <button type="button" className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}><i aria-hidden="true" />{open ? 'Close' : 'Menu'}</button>
       <nav id="nav" aria-label="Main" className={open ? 'open' : ''}>
         {pages.slice(0, -1).map((p) => <NavLink key={p.path} to={p.path} end>{p.label}</NavLink>)}
         <NavLink className="cta" to="/check-in">Check in for an interview</NavLink>
@@ -42,7 +42,7 @@ export default function App() {
     content.current?.focus({ preventScroll: true });
   }, [path]);
   return (
-    <div className={`site ${path === '/' ? 'night' : path === '/control-tower' ? 'tower' : ''}`}>
+    <div className={`site ${path === '/' || path === '/control-tower' ? 'dark' : ''}`}>
       <a className="skip" href="#content">Skip to content</a>
       <Header />
       <div id="content" ref={content} tabIndex={-1}>
