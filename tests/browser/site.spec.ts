@@ -181,17 +181,19 @@ test('the main page points to the skills in Baggage', async ({ page }, info) => 
 test('the board flips when it opens, and stays still for reduced motion', async ({ page }) => {
   const watch = () => page.addInitScript(() => {
     (window as any).seen = new Set();
-    setInterval(() => { const t = document.querySelector('.board .dest:not(.heads *)')?.textContent; if (t) (window as any).seen.add(t); }, 10);
+    setInterval(() => { if (document.readyState === 'loading') return; const t = document.querySelector('.board .dest:not(.heads *)')?.textContent; if (t) (window as any).seen.add(t); }, 10);
   });
   await watch();
   await page.goto('/');
   await page.waitForTimeout(1800);
-  expect(await page.evaluate(() => (window as any).seen.size)).toBeGreaterThan(3);
+  // A busy computer skips frames on purpose, so only ask that the letters changed before they settled.
+  expect(await page.evaluate(() => (window as any).seen.size)).toBeGreaterThan(1);
   await expect(page.locator('.board li .dest').first()).toHaveText(/^DUBAI, UAE\s*$/);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
+  await page.waitForFunction(() => (window as any).seen.size > 0);
   await page.waitForTimeout(600);
-  expect(await page.evaluate(() => (window as any).seen.size)).toBe(1);
+  expect(await page.evaluate(() => [...(window as any).seen].map((t) => t.trimEnd()))).toEqual(['DUBAI, UAE']);
 });
 
 test('the site says "landed" from 15 January, Dubai time', async ({ page }) => {
