@@ -6,11 +6,12 @@ export const me = {
   email: 'surajchelani012@gmail.com',
   linkedin: 'https://linkedin.com/in/surajchelani',
   github: 'https://github.com/Suraj8982',
+  whatsapp: `https://wa.me/919755023552?text=${encodeURIComponent('Hi Suraj, I saw your portfolio.')}`,
   cv: '/Suraj_Chelani_CV.pdf',
   /** Date of arrival in Dubai. The site switches from "arriving" to "landed" on this day. */
   arrival: '2027-01-15',
   experience: '4.5+ years',
-  notice: '30 days',
+  notice: '15 days',
   /** A picture in public/. Set to null to show a plane instead. */
   photo: '/suraj-chelani.webp' as string | null,
 };
@@ -22,14 +23,23 @@ export const leaseLedger = {
     'https://github.com/Suraj8982/LeaseLedger/blob/main/backend/src/test/java/com/leaseledger/lease/LeaseConcurrencyTest.java',
 };
 
-export const pages = [
-  { path: '/', label: 'Departures', title: 'Suraj Chelani, Senior Software Engineer', description: 'Senior software engineer moving from Indore to Dubai. Java, Spring Boot, microservices and AWS. 30 days’ notice.' },
-  { path: '/flights', label: 'Flights', title: 'Work experience, Suraj Chelani', description: 'Work at Bounteous India and Impetus Technologies: microservices, data pipelines and AI features.' },
-  { path: '/baggage', label: 'Baggage', title: 'Skills, Suraj Chelani', description: 'Backend, messaging, cloud, data, AI, monitoring and frontend skills, each with where it was used.' },
-  { path: '/passport', label: 'Passport', title: 'Certification and degree, Suraj Chelani', description: 'Claude Certified Architect, Foundations. B.Tech in Information Technology. Awards.' },
-  { path: '/leaseledger', label: 'LeaseLedger', title: 'LeaseLedger, a project by Suraj Chelani', description: 'Rent management for the UAE, built with Spring Boot, React, PostgreSQL and AWS.' },
-  { path: '/control-tower', label: 'Control Tower', title: 'Control Tower, Suraj Chelani', description: 'Eight workers race for one seat. See what a lock prevents, running in your browser.' },
-  { path: '/check-in', label: 'Check in', title: 'Check in for an interview, Suraj Chelani', description: 'Ask for an interview in Dubai or by video call, or download the CV.' },
+/** Results shown on the home page, each linking to the page that explains it. */
+export const results = [
+  { figure: '40%', text: 'faster application at Impetus', to: '/flights' },
+  { figure: '85%', text: 'unit test coverage at Impetus', to: '/flights' },
+  { figure: '94', text: 'automated tests in LeaseLedger', to: '/leaseledger' },
+  { figure: 'Certified', text: 'Claude Architect, Foundations', to: '/passport' },
+];
+
+// `plain` says what the page is in a recruiter's words. `next` is where the page leads.
+export const pages: { path: string; label: string; plain: string; next?: string; invite: string; title: string; description: string }[] = [
+  { path: '/', label: 'Departures', plain: 'Home', next: '/flights', invite: '', title: 'Suraj Chelani, Senior Software Engineer', description: 'Senior software engineer moving from Indore to Dubai. Java, Spring Boot, microservices and AWS. 15 days’ notice.' },
+  { path: '/flights', label: 'Flights', plain: 'Experience', next: '/baggage', invite: 'See where I have worked and what I improved', title: 'Work experience, Suraj Chelani', description: 'Work at Bounteous India and Impetus Technologies: microservices, data pipelines and AI features.' },
+  { path: '/baggage', label: 'Baggage', plain: 'Skills', next: '/leaseledger', invite: 'See my skills and where I used each one', title: 'Skills, Suraj Chelani', description: 'Backend, messaging, cloud, data, AI, monitoring and frontend skills, each with where it was used.' },
+  { path: '/passport', label: 'Passport', plain: 'Certifications', next: '/check-in', invite: 'See my certification, degree and awards', title: 'Certification and degree, Suraj Chelani', description: 'Claude Certified Architect, Foundations. B.Tech in Information Technology. Awards.' },
+  { path: '/leaseledger', label: 'LeaseLedger', plain: 'Project', next: '/control-tower', invite: 'See the rent management app I built for the UAE', title: 'LeaseLedger, a project by Suraj Chelani', description: 'Rent management for the UAE, built with Spring Boot, React, PostgreSQL and AWS.' },
+  { path: '/control-tower', label: 'Control Tower', plain: 'Live demo', next: '/passport', invite: 'Watch eight people race for one seat', title: 'Control Tower, Suraj Chelani', description: 'Eight workers race for one seat. See what a lock prevents, running in your browser.' },
+  { path: '/check-in', label: 'Check in', plain: 'Interview', invite: 'Book an interview with me', title: 'Check in for an interview, Suraj Chelani', description: 'Ask for an interview in Dubai or by video call, or download the CV.' },
 ];
 
 export type Skill = 'java' | 'aws' | 'messaging' | 'postgres' | 'react' | 'ai' | 'monitoring';
@@ -72,6 +82,13 @@ export const flights = [
   {
     gate: 'A2', company: 'Bounteous India', role: 'Senior Software Engineer', place: 'Gurugram', dates: 'June 2025 to present', status: 'In flight', active: true,
     results: [] as { figure: string; text: string }[],
+    story: {
+      title: 'A problem I solved: angry emails marked as happy',
+      problem: 'A client’s AI email summaries got the mood wrong. Negative emails were being marked as positive.',
+      action: 'I traced how our code and the language model worked together, then improved both the code and the prompt until every failing edge case was handled.',
+      figure: '90%', result: 'better sentiment analysis',
+      also: 'I also resolved customer issues across services written in several languages, using AI tools to understand unfamiliar code quickly.',
+    },
     projects: [
       { name: 'Revenue intelligence and sales forecasting', dates: 'June 2026 to present', skills: ['Spring Boot', 'PostgreSQL', 'LLM guardrails', 'Splunk', 'LaunchDarkly'],
         points: ['Built microservices and data pipelines for real-time revenue analytics.', 'Added guardrails that cut ungrounded AI answers in production.', 'Set up central logging and tracing with Splunk Cloud and Kibana.', 'Released features gradually with LaunchDarkly flags.'] },
@@ -80,7 +97,7 @@ export const flights = [
     ],
   },
   {
-    gate: 'A1', company: 'Impetus Technologies', role: 'Software Engineer', place: 'Indore', dates: 'May 2022 to May 2025', status: 'Landed', active: false,
+    gate: 'A1', company: 'Impetus Technologies', role: 'Software Engineer', place: 'Indore', dates: 'May 2022 to May 2025', status: 'Landed', active: false, story: null,
     results: [
       { figure: '40%', text: 'faster application, after leading the team effort that found and fixed memory leaks' },
       { figure: '85%', text: 'unit test coverage, enforced in CircleCI' },

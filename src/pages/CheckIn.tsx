@@ -77,7 +77,7 @@ export default function CheckIn() {
             <dl><Fact label="Passenger">{me.name}</Fact><Fact label="Class">{me.role}</Fact><Fact label={landed ? 'Landed' : 'Lands'}>15 January 2027</Fact><Fact label="Notice">{me.notice}</Fact></dl>
             <div className="stub"><a className="btn" href={me.cv} download>Download CV (PDF)</a></div>
           </section>
-          <nav className="contact" aria-label="Contact links"><a href={`mailto:${me.email}`}>Email</a><a href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={me.github} target="_blank" rel="noreferrer">GitHub</a></nav>
+          <a className="btn quiet" href={me.whatsapp} target="_blank" rel="noreferrer">Message me on WhatsApp</a>
         </aside>
       </div>
     </main>

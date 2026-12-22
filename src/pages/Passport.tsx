@@ -6,7 +6,7 @@ const Star = () => <svg width="34" height="34" viewBox="0 0 24 24"><path fill="c
 export default function Passport() {
   return (
     <main className="page">
-      <Title sub="Checked and stamped: who I am, what I studied and what I am certified in.">Passport</Title>
+      <Title sub="My certification, degree and awards, checked and stamped.">Passport</Title>
       <div className="passport">
         <section>
           <div className="identity">

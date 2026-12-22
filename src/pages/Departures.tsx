@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { bags, careerPath, type Departure, departures, me, type Skill, skillFilters } from '../content';
+import { bags, careerPath, type Departure, departures, me, results, type Skill, skillFilters } from '../content';
 import { Fact, Plane, useLanded } from '../ui';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -98,9 +98,14 @@ export default function Departures() {
   return (
     <main className="page">
       <div className="hero">
-        <div>
-          <h1>Indore <Plane size={52} /> <span className="sr">to</span> Dubai</h1>
-          <p>Senior software engineer. Java, Spring Boot, microservices and AWS.</p>
+        <div className="intro">
+          {me.photo && <img src={me.photo} alt="" width="170" height="215" />}
+          <div>
+            <p className="from">Indore <Plane size={22} /> <span className="sr">to</span> Dubai</p>
+            <h1>{me.name}</h1>
+            <p className="role">{me.role}</p>
+          </div>
+          <p>I build reliable backend systems with Java, Spring Boot and AWS, and I am looking for a senior backend or full-stack role in the UAE.</p>
         </div>
         <div className="actions">
           <a className="btn" href={me.cv} download>Download CV</a>
@@ -113,6 +118,7 @@ export default function Departures() {
         <Fact label="Experience">{me.experience}</Fact>
         <Fact label="Visa">Sponsorship required</Fact>
       </dl>
+      <ul className="proof" aria-label="Results">{results.map((r) => <li key={r.figure}><Link to={r.to}><b>{r.figure}</b> {r.text}</Link></li>)}</ul>
       <div className="above" ref={top}>
       <div>
         <h2>{skill ? `Where I have used ${skillFilters.find((s) => s.id === skill)!.label}` : 'My career path'}</h2>

@@ -34,9 +34,9 @@ test('pages are readable without JavaScript', async ({ browser }) => {
 
 test('key facts and both buttons show without scrolling', async ({ page }) => {
   await page.goto('/');
-  for (const text of ['Lands in Dubai', 'Notice period', 'Experience', 'Visa']) await expect(page.getByText(text, { exact: true })).toBeInViewport({ ratio: 1 });
+  for (const text of ['Lands in Dubai', 'Notice period', 'Experience', 'Visa']) await expect(page.locator('.facts').getByText(text, { exact: true })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('link', { name: 'Download CV' })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole('link', { name: 'Book an interview' })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.hero').getByRole('link', { name: 'Book an interview' })).toBeInViewport({ ratio: 1 });
 });
 
 test('a skill flips the board to where it was used', async ({ page }) => {
@@ -171,6 +171,16 @@ test('check-in prepares the right email and never claims it was sent', async ({ 
   expect(link.searchParams.get('to')).toBe('surajchelani012@gmail.com');
   for (const s of ['Video call', '18 January 2027', 'Afternoon (Dubai time)', 'Noor Test', 'Example & Sons', 'noor@example.com']) expect(link.searchParams.get('body')).toContain(s);
   await page.screenshot({ path: `test-results/shots/${info.project.name}-draft.png`, fullPage: true });
+});
+
+test('every page offers WhatsApp, and the next links lead through the whole site', async ({ page }) => {
+  await page.goto('/');
+  for (const path of ['/flights', '/baggage', '/leaseledger', '/control-tower', '/passport', '/check-in']) {
+    await expect(page.getByRole('navigation', { name: 'Contact' }).getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/919755023552\?text=/);
+    await page.locator('.next').click();
+    await expect(page).toHaveURL(path);
+  }
+  await expect(page.locator('.next')).toHaveCount(0);
 });
 
 test('the CV downloads', async ({ page, request }) => {

@@ -7,7 +7,7 @@ export default function Baggage() {
   const bag = bags[open];
   return (
     <main className="page">
-      <Title sub="Open a suitcase to see the skills inside and where I have used them.">Baggage claim</Title>
+      <Title sub="My skills, packed by type. Open a suitcase to see what is inside and where I used it.">Baggage claim</Title>
       <div className="belt">
         {bags.map((b, i) => (
           <button key={b.name} type="button" className="bag" aria-pressed={i === open} aria-controls="contents" style={{ background: b.color, color: b.ink }} onClick={() => setOpen(i)}>{b.name}</button>
