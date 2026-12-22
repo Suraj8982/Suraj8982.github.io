@@ -85,8 +85,8 @@ export const flights = [
     story: {
       title: 'A problem I solved: angry emails marked as happy',
       problem: 'A client’s AI email summaries got the mood wrong. Negative emails were being marked as positive.',
-      action: 'I traced how our code and the language model worked together, then improved both the code and the prompt until every failing edge case was handled.',
-      figure: '90%', result: 'better sentiment analysis',
+      action: 'I traced how our code and the language model worked together, then improved both the code and the prompt.',
+      figure: '90%', result: 'better sentiment analysis. The client tested about 200 emails, and a month of live use brought no wrong-sentiment bugs.',
       also: 'I also resolved customer issues across services written in several languages, using AI tools to understand unfamiliar code quickly.',
     },
     projects: [
