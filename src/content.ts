@@ -25,8 +25,8 @@ export const leaseLedger = {
 
 /** Results shown on the home page, each linking to the page that explains it. */
 export const results = [
+  { figure: '90%', text: 'better AI sentiment analysis at Bounteous', to: '/flights' },
   { figure: '40%', text: 'faster application at Impetus', to: '/flights' },
-  { figure: '85%', text: 'unit test coverage at Impetus', to: '/flights' },
   { figure: '94', text: 'automated tests in LeaseLedger', to: '/leaseledger' },
   { figure: 'Certified', text: 'Claude Architect, Foundations', to: '/passport' },
 ];
