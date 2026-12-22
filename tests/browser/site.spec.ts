@@ -1,0 +1,197 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page, test } from '@playwright/test';
+import { pages } from '../../src/content';
+
+const at = (page: Page, iso: string) => page.clock.setFixedTime(new Date(iso));
+let errors: string[];
+test.beforeEach(({ page }) => {
+  errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+});
+test.afterEach(({}, info) => { if (!info.title.includes('wrong address')) expect(errors).toEqual([]); });
+
+for (const p of pages) {
+  test(`${p.label}: loads cleanly, fits the screen and is accessible`, async ({ page }, info) => {
+    await page.goto(p.path);
+    await expect(page).toHaveTitle(p.title);
+    await expect(page).toHaveURL(p.path);
+    await expect(page.locator('h1')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
+    await page.screenshot({ path: `test-results/shots/${info.project.name}-${p.label.replace(' ', '')}.png`, fullPage: true });
+  });
+}
+
+test('pages are readable without JavaScript', async ({ browser }) => {
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  for (const p of pages) {
+    await page.goto(p.path);
+    await expect(page.locator('h1')).toBeVisible();
+  }
+});
+
+test('key facts and both buttons show without scrolling', async ({ page }) => {
+  await page.goto('/');
+  for (const text of ['Lands in Dubai', 'Notice period', 'Experience', 'Visa']) await expect(page.getByText(text, { exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', { name: 'Download CV' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', { name: 'Book an interview' })).toBeInViewport({ ratio: 1 });
+});
+
+test('a skill flips the board to where it was used', async ({ page }) => {
+  await page.goto('/');
+  const stops = page.locator('.board li a');
+  await expect(stops).toHaveCount(7);
+  const height = (await page.locator('.board').boundingBox())!.height;
+  await page.getByRole('button', { name: 'AWS' }).click();
+  await expect(stops).toHaveCount(2);
+  await expect(stops.first()).toContainText('leaseledger');
+  await expect(stops.first().locator('.dest')).toHaveText(/^LEASELEDGER\s*$/, { timeout: 4000 });
+  expect((await page.locator('.board').boundingBox())!.height).toBeCloseTo(height, 0);
+  await page.getByRole('button', { name: 'Career path' }).click();
+  await expect(stops).toHaveCount(7);
+});
+
+test('the career path plays stop by stop, then rests on the way to Dubai', async ({ page }, info) => {
+  await at(page, '2026-12-22T08:00:00Z');
+  await page.addInitScript(() => {
+    const seen: string[] = ((window as any).lit = []);
+    new MutationObserver(() => {
+      const t = document.querySelector('.board li.here .sr')?.textContent?.split(',')[0];
+      if (t && seen.at(-1) !== t) seen.push(t);
+    }).observe(document, { subtree: true, childList: true, attributes: true });
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'My career path' })).toBeVisible();
+  const lit = () => page.evaluate(() => (window as any).lit);
+  const stops = ['rgpv university', 'impetus technologies', 'bounteous india'];
+  await expect.poll(lit).toEqual(stops);
+  await expect(page.locator('.board li.here')).toHaveCount(0);
+  await expect(page.locator('.track span')).toHaveAttribute('style', /83\.3/);
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-path.png` });
+  await page.getByRole('button', { name: 'Career path' }).click();
+  await expect(page.locator('.track')).toBeInViewport();
+  await expect.poll(lit).toEqual([...stops, ...stops]);
+  await page.getByRole('button', { name: 'Java', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Where I have used Java' })).toBeVisible();
+  await expect(page.locator('.path li.dim b')).toHaveText(['University', 'Dubai']);
+  await page.waitForTimeout(1600);
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-java.png`, fullPage: true });
+});
+
+test('a skill from a personal project does not claim a job', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'React' }).click();
+  await expect(page.getByText('I used it in LeaseLedger, my own project.')).toBeVisible();
+  await expect(page.locator('.path li.dim')).toHaveCount(4);
+});
+
+test('the passport shows the photo', async ({ page }) => {
+  await page.goto('/passport');
+  const photo = page.getByRole('img', { name: 'Suraj Chelani' });
+  await expect(photo).toBeVisible();
+  expect(await photo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(300);
+});
+
+test('PostgreSQL shows both jobs and LeaseLedger', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'PostgreSQL' }).click();
+  await expect(page.locator('.board li a .sr')).toHaveText([/^leaseledger/, /^bounteous/, /^impetus/]);
+});
+
+test('the main page points to the skills in Baggage', async ({ page }, info) => {
+  await page.goto('/');
+  const sign = page.getByRole('link', { name: /Baggage claim: the skills I have worked on/ });
+  await expect(sign).toBeInViewport({ ratio: 1 });
+  await page.waitForTimeout(1600);
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-sign.png` });
+  await sign.click();
+  await expect(page).toHaveURL('/baggage');
+});
+
+test('the board flips when it opens, and stays still for reduced motion', async ({ page }) => {
+  const watch = () => page.addInitScript(() => {
+    (window as any).seen = new Set();
+    setInterval(() => { const t = document.querySelector('.board .dest:not(.heads *)')?.textContent; if (t) (window as any).seen.add(t); }, 10);
+  });
+  await watch();
+  await page.goto('/');
+  await page.waitForTimeout(1800);
+  expect(await page.evaluate(() => (window as any).seen.size)).toBeGreaterThan(3);
+  await expect(page.locator('.board li .dest').first()).toHaveText(/^DUBAI, UAE\s*$/);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => (window as any).seen.size)).toBe(1);
+});
+
+test('the site says "landed" from 15 January, Dubai time', async ({ page }) => {
+  await at(page, '2027-01-14T20:30:00Z');
+  await page.goto('/');
+  await expect(page.getByText('Ready to meet')).toBeVisible();
+  await expect(page.locator('.track span')).toHaveAttribute('style', /100%/, { timeout: 8000 });
+  await expect(page.locator('.board li a').first()).toContainText('landed');
+  await page.goto('/check-in');
+  await expect(page.getByText('I am in Dubai and ready to meet')).toBeVisible();
+});
+
+test('suitcases open and the phone menu works', async ({ page }, info) => {
+  await page.goto('/');
+  if (info.project.name === 'phone') {
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+  }
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Baggage' }).click();
+  await expect(page).toHaveURL('/baggage');
+  if (info.project.name === 'phone') await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
+  await page.getByRole('button', { name: 'AI', exact: true }).click();
+  await expect(page.locator('#contents')).toContainText('Output guardrails');
+});
+
+test('check-in prepares the right email and never claims it was sent', async ({ page }, info) => {
+  await at(page, '2026-12-22T08:00:00Z');
+  await page.goto('/check-in');
+  await expect(page.getByLabel('Day')).toHaveAttribute('min', '2027-01-15');
+  await page.getByRole('radio', { name: 'Video call' }).check();
+  await expect(page.getByLabel('Day')).toHaveAttribute('min', '2026-12-23');
+  await page.getByRole('button', { name: 'Prepare email' }).click();
+  await expect(page.getByText('Your email is ready to send')).toHaveCount(0); // empty form is refused
+  await page.getByLabel('Day').fill('2027-01-18');
+  await page.getByRole('radio', { name: 'Afternoon' }).check();
+  await page.getByLabel('Your name').fill('Noor Test');
+  await page.getByLabel('Company').fill('Example & Sons');
+  await page.getByLabel('Work email').fill('noor@example.com');
+  await page.getByRole('button', { name: 'Prepare email' }).click();
+  await expect(page.getByRole('heading', { name: 'Your email is ready to send' })).toBeFocused();
+  const link = new URL((await page.getByRole('link', { name: 'Open in Gmail' }).getAttribute('href'))!);
+  expect(link.searchParams.get('to')).toBe('surajchelani012@gmail.com');
+  for (const s of ['Video call', '18 January 2027', 'Afternoon (Dubai time)', 'Noor Test', 'Example & Sons', 'noor@example.com']) expect(link.searchParams.get('body')).toContain(s);
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-draft.png`, fullPage: true });
+});
+
+test('the CV downloads', async ({ page, request }) => {
+  await page.goto('/');
+  const href = await page.getByRole('link', { name: 'Download CV' }).getAttribute('href');
+  const cv = await request.get(href!);
+  expect(cv.headers()['content-type']).toBe('application/pdf');
+  expect((await cv.body()).subarray(0, 4).toString()).toBe('%PDF');
+});
+
+test('a wrong address shows a helpful page', async ({ page }) => {
+  expect((await page.goto('/nowhere'))!.status()).toBe(404);
+  await expect(page.getByRole('heading', { name: 'Wrong gate' })).toBeVisible();
+});
+
+test('Control Tower: lock on gives one booking, lock off gives several', async ({ page }, info) => {
+  await page.goto('/control-tower');
+  await page.getByRole('button', { name: 'Race for seat 1A' }).click();
+  await expect(page.getByText(/Booked by passenger \d/)).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('.score dd')).toHaveText(['1', '7', '0']);
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-locked.png`, fullPage: true });
+  await page.getByRole('button', { name: 'Lock off' }).click();
+  await page.getByRole('button', { name: 'Race for seat 1A' }).click();
+  await expect(page.getByText(/\d people hold the same seat/)).toBeVisible({ timeout: 15_000 });
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-unlocked.png`, fullPage: true });
+});
