@@ -3,6 +3,9 @@
 export const me = {
   name: 'Suraj Chelani',
   role: 'Senior Software Engineer',
+  /** One line under the name on the home page. Keep it to about 50 letters so it fits a phone. */
+  intro: 'I build backend systems that stay fast and reliable.',
+  topSkills: ['Java', 'Spring Boot', 'Microservices', 'AWS', 'PostgreSQL', 'RabbitMQ', 'Docker', 'React'],
   email: 'surajchelani012@gmail.com',
   linkedin: 'https://linkedin.com/in/surajchelani',
   github: 'https://github.com/Suraj8982',

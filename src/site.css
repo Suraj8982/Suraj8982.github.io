@@ -76,9 +76,14 @@ h1 { font-size: clamp(27px, 1.3rem + 2vw, 46px); line-height: 1.12; }
 /* Home */
 .home h1 { font-size: 24px; }
 .home h2 { font-size: 20px; }
-.intro { display: flex; align-items: center; gap: 12px; }
-.intro img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top; }
+.intro { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.intro img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top; }
 .home .intro p { font-size: 15px; line-height: 1.35; }
+.home .intro .from { font-size: 14px; }
+.home .intro .job, .home .about p { color: var(--paper); }
+.about { grid-column: 1 / -1; }
+.about ul { display: flex; flex-wrap: wrap; margin: 3px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; color: var(--dim); }
+.about li:not(:last-child)::after { content: '\00b7' / ''; margin: 0 6px; color: var(--lamp); }
 .intro .plane { width: 16px; height: 16px; margin: 0 1px -3px; color: var(--lamp); }
 
 /* The hall: everything around the board that changes the board */
@@ -345,7 +350,10 @@ h1 { font-size: clamp(27px, 1.3rem + 2vw, 46px); line-height: 1.12; }
   .proof { grid-template-columns: repeat(4, 1fr); }
   .home h1 { font-size: 30px; }
   .home .intro p { font-size: 17px; }
-  .intro img { width: 72px; height: 72px; }
+  .home .intro .from, .about ul { font-size: 15px; }
+  .intro { gap: 4px 18px; }
+  .intro img { grid-row: span 2; width: 116px; height: 116px; }
+  .about { grid-column: 2; }
   .hall { gap: 14px; padding: 14px 20px 20px; }
   .clock { display: flex; gap: 6px; font-size: 15px; } .clock span { display: inline; margin-left: 8px; }
   .invite { display: flex; align-items: center; gap: 8px 18px; } .invite label { margin: 0; flex: 0 1 auto; } .invite div { flex: 1 1 260px; }

@@ -36,6 +36,7 @@ test('the board, the company box and both buttons show without scrolling', async
   await page.goto('/');
   await expect(page.getByLabel(/Put your company on the board/)).toBeInViewport({ ratio: 1 });
   for (const row of [0, 1, 2, 3, 4]) await expect(page.locator('.board li').nth(row)).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.about')).toBeInViewport({ ratio: 1 });
   for (const name of ['Download CV', 'Book an interview']) await expect(page.locator('.hero').getByRole('link', { name })).toBeInViewport({ ratio: 1 });
   for (const text of ['Lands in Dubai', 'Notice period', 'Experience', 'Visa']) await expect(page.locator('.facts').getByText(text, { exact: true })).toBeVisible();
 });

@@ -163,8 +163,13 @@ export default function Departures() {
         <div className="intro">
           {me.photo && <img src={me.photo} alt="" width="170" height="215" />}
           <div>
+            <p className="from">Indore <Plane size={16} /> <span className="sr">to</span> Dubai</p>
             <h1>{me.name}</h1>
-            <p>{me.role}, Java and Spring Boot. Flying Indore <Plane size={18} /> <span className="sr">to</span> Dubai.</p>
+            <p className="job">{me.role}</p>
+          </div>
+          <div className="about">
+            <p>{me.intro}</p>
+            <ul aria-label="Main skills">{me.topSkills.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
         </div>
         <div className="actions">
