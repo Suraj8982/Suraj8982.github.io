@@ -60,7 +60,6 @@ export const departures: Departure[] = [
   { when: '2025', destination: 'BOUNTEOUS INDIA', gate: 'A2', status: 'IN FLIGHT', to: '/flights', skills: ['java', 'aws', 'messaging', 'postgres', 'ai', 'monitoring'], stop: 2 },
   { when: '2022', destination: 'IMPETUS TECHNOLOGIES', gate: 'A1', status: 'LANDED', to: '/flights', skills: ['java', 'messaging', 'postgres', 'monitoring'], stop: 1 },
   { when: '2022', destination: 'RGPV UNIVERSITY', gate: 'P2', status: 'GRADUATED', to: '/passport', skills: [], stop: 0 },
-  { when: 'DEMO', destination: 'CONTROL TOWER', gate: 'T1', status: 'OPEN', to: '/control-tower', good: true, skills: [] },
 ];
 
 /** The route drawn above the board, oldest first. `stop` in departures points into this list. */

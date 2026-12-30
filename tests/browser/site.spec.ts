@@ -108,7 +108,7 @@ test('the sentiment demo shows the fix', async ({ page }, info) => {
 test('a skill flips the board to where it was used', async ({ page }) => {
   await page.goto('/');
   const stops = page.locator('.board li a');
-  await expect(stops).toHaveCount(7);
+  await expect(stops).toHaveCount(6);
   // The buttons must not jump when the board changes.
   const buttons = () => page.locator('.filter div').evaluate((e) => Math.round(e.getBoundingClientRect().top + scrollY));
   const before = await buttons();
@@ -118,7 +118,7 @@ test('a skill flips the board to where it was used', async ({ page }) => {
   await expect(stops.first().locator('.dest')).toHaveText(/^LEASELEDGER\s*$/, { timeout: 4000 });
   expect(await buttons()).toBe(before);
   await page.getByRole('button', { name: 'Career path' }).click();
-  await expect(stops).toHaveCount(7);
+  await expect(stops).toHaveCount(6);
 });
 
 test('the career path plays stop by stop, then rests on the way to Dubai', async ({ page }, info) => {
